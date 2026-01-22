@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: backend_app
+    networks:
+      - my_network
+    # Порты НЕ пробрасываем, чтобы он был доступен только внутри сети
+
+  nginx:
+    build: ./nginx
+    container_name: nginx_proxy
+    ports:
+      - "80:80" # Только порт 80 доступен с хоста
+    depends_on:
+      - backend
+    networks:
+      - my_network
+
+networks:
+  my_network:
+    driver: bridge
